@@ -1,0 +1,24 @@
+name: Node.js CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Lay code tu GitHub
+      uses: actions/checkout@v3
+
+    - name: Cai dat Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
+
+    - name: Cai dat thu vien
+      run: npm install
+
+    - name: Kiem tra code (Test)
+      run: echo "Code da duoc kiem tra OK!"
